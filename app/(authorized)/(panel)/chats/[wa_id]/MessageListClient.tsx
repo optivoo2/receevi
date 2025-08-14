@@ -38,12 +38,13 @@ export default function MessageListClient({ from }: { from: string }) {
             messagesEndRef.current.scrollTop = messagesEndRef.current.scrollHeight - bottom;
         }
     }
+    const chatId = Number(from)
 
     async function fetchMessages(before: string | null = null) {
         const query = supabase
             .from(DBTables.Messages)
             .select('*')
-            .eq('chat_id', from)
+            .eq('chat_id', chatId)
             .limit(1000)
             .order('created_at', { ascending: false })
         if (before) {
@@ -59,7 +60,7 @@ export default function MessageListClient({ from }: { from: string }) {
         if (unreadReceivedMessages && unreadReceivedMessages?.length > 0) {
             markAsRead({
                 messageIds: unreadReceivedMessages,
-                chatId: from
+                chatId: chatId
             }).then().catch(error => console.error(error))
         }
         if (messages.length === 0) {
@@ -107,7 +108,7 @@ export default function MessageListClient({ from }: { from: string }) {
                 if (payload.new.is_received && payload.new.read_by_user_at === null) {
                     markAsRead({
                         messageIds: [payload.new.id],
-                        chatId: from
+                        chatId: chatId
                     }).then().catch(error => console.error(error))
                 }
             })

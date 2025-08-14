@@ -4,9 +4,16 @@ import { cookies } from 'next/headers'
 export function createClient() {
   const cookieStore = cookies()
 
+  // Provide safe fallbacks so build doesn't crash on placeholder envs
+  const envUrl = process.env.SUPABASE_URL
+  const envAnon = process.env.SUPABASE_ANON_KEY
+  const isValidUrl = !!envUrl && /^https?:\/\//.test(envUrl)
+  const safeUrl = isValidUrl ? (envUrl as string) : 'https://example.com'
+  const safeAnon = envAnon ?? 'anon'
+
   return createServerClient(
-    process.env.SUPABASE_URL!,
-    process.env.SUPABASE_ANON_KEY!,
+    safeUrl,
+    safeAnon,
     {
       cookies: {
         getAll() {

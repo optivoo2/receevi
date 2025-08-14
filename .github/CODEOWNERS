@@ -1,0 +1,5 @@
+# Defina os responsáveis por revisões de código.
+# Exemplo:
+# *       @sua-org/time-principal
+# apps/*  @sua-org/time-frontend
+# api/*   @sua-org/time-backend

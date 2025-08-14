@@ -2,7 +2,7 @@
 
 import { createClient } from "@/utils/supabase-server";
 
-async function markAsRead({messageIds, chatId}: { messageIds: number[], chatId: string}) {
+async function markAsRead({messageIds, chatId}: { messageIds: number[], chatId: number}) {
     const supabase = createClient()
     const chunkSize = 100;
     for (let i = 0; i < messageIds.length; i += chunkSize) {

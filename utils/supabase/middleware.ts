@@ -6,9 +6,15 @@ export async function updateSession(request: NextRequest) {
         request,
     })
 
+    // Sanitize env vars to avoid Invalid URL when placeholders are present during dev/build
+    const rawUrl = process.env.SUPABASE_URL
+    const supabaseUrl = rawUrl && /^https?:\/\//.test(rawUrl) ? rawUrl : 'https://example.com'
+    const supabaseAnonKey = process.env.SUPABASE_ANON_KEY || 'anon-key'
+
+    console.log('[middleware] supabaseUrl:', supabaseUrl)
     const supabase = createServerClient(
-        process.env.SUPABASE_URL!,
-        process.env.SUPABASE_ANON_KEY!,
+        supabaseUrl!,
+        supabaseAnonKey!,
         {
             cookies: {
                 getAll() {

@@ -21,6 +21,13 @@ export default async function RootLayout({
   const {
     data: { session },
   } = await supabase.auth.getSession()
+
+  // Sanitize env vars to avoid build-time errors with placeholder values
+  const envUrl = process.env.SUPABASE_URL
+  const envAnon = process.env.SUPABASE_ANON_KEY
+  const isValidUrl = !!envUrl && /^https?:\/\//.test(envUrl)
+  const safeUrl = isValidUrl ? (envUrl as string) : 'https://example.com'
+  const safeAnon = envAnon ?? 'anon'
   return (
     <html lang="en">
       <head>
@@ -30,7 +37,7 @@ export default async function RootLayout({
       </head>
       <body>
         <NextTopLoader color="#000" />
-        <SupabaseProvider supabaseUrl={process.env.SUPABASE_URL} supabaseAnonKey={process.env.SUPABASE_ANON_KEY}>
+        <SupabaseProvider supabaseUrl={safeUrl} supabaseAnonKey={safeAnon}>
           <SupabaseUserProvider user={session?.user}>
             {children}
           </SupabaseUserProvider>

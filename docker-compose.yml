@@ -1,7 +1,8 @@
-version : “3”
-services :
+version: "3.8"
+services:
   receevi:
     build: .
     ports:
-      - 3000:3000
-    env_file: .env
+      - "3000:3000"
+    env_file:
+      - .env
