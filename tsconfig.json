@@ -25,6 +25,7 @@
       "@/lib/*": ["./lib/*"],
       "@/utils/*": ["./utils/*"],
       "@/types/*": ["./types/*"],
+      "@/messages/*": ["./messages/*"]
     }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],

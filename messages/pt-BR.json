@@ -1,0 +1,11 @@
+{
+  "app": {
+    "title": "Optivoo",
+    "description": "Atendente WhatsApp e Orquestração de IA"
+  },
+  "common": {
+    "ok": "OK",
+    "cancel": "Cancelar",
+    "save": "Salvar"
+  }
+}

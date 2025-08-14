@@ -5,6 +5,7 @@ import { createClient } from '@/utils/supabase-server'
 import NextTopLoader from 'nextjs-toploader'
 import './globals.css'
 import SupabaseProvider from '@/components/supabase-provider'
+import I18nProvider from '@/components/i18n-provider'
 
 // do not cache this layout
 export const revalidate = 0
@@ -29,17 +30,19 @@ export default async function RootLayout({
   const safeUrl = isValidUrl ? (envUrl as string) : 'https://example.com'
   const safeAnon = envAnon ?? 'anon'
   return (
-    <html lang="en">
+    <html lang="pt-BR">
       <head>
-        <title>Receevi</title>
-        <meta name="description" content="Whatsapp Cloud API Webhook" />
+        <title>Optivoo</title>
+        <meta name="description" content="Atendente WhatsApp e Orquestração de IA" />
         <link rel="icon" href="/favicon.ico" />
       </head>
       <body>
         <NextTopLoader color="#000" />
         <SupabaseProvider supabaseUrl={safeUrl} supabaseAnonKey={safeAnon}>
           <SupabaseUserProvider user={session?.user}>
-            {children}
+            <I18nProvider>
+              {children}
+            </I18nProvider>
           </SupabaseUserProvider>
         </SupabaseProvider>
       </body>
